@@ -1,71 +1,54 @@
-# ASALvest
+# ASALvest · Garissa feedlot
 
-Manage livestock intake, growth and member settlements at asalvest.co.ke. Everyone starts at the same sign-in page. The account determines which portal opens.
+## Try it without an account
 
-## Try the interactive demo first
+Import this repository in Vercel and click Deploy with the Supabase settings empty. Alternatively use Node.js 24, run `npm ci` and `npm run dev`, then open http://localhost:3000. Missing or placeholder Supabase settings start the sandbox.
 
-Leave either public Supabase setting blank and run npm ci followed by npm run dev, or deploy to Vercel without those settings. Open the home page and choose either demo button. The banner switches roles or restores all six pilot animals with **Reset demo**. Try adding a Day 84 weight for G-001, reviewing the G-002 settlement and logging a WhatsApp preview.
+Choose **ASALvest Admin Portal** to try five modules. Switch to **Member Read-Only View** at the top. Use **0700000000** with tag **G-001** or PIN **4126** to see Abdi Hassan’s two animals. These are fictional records. Use sample details only.
 
-Use fictional details only. Demo records live in local storage for this browser and site. Both demo roles share the same sample data. No sign-in, external messages, payments or database writes occur. Photos use browser storage space. Clearing site data erases your changes. To switch to real accounts, configure both public Supabase values and rebuild. Demo entries never migrate to Supabase.
+- **Load Dummy Data** replaces edits with three members and six animals.
+- **Clear All Data (Start Blank)** removes the current sandbox records and restores the default rates. The blank herd stays blank on reload. Both buttons ask first.
+- This browser stores the sandbox at this site only. The buttons never clear Supabase. Old versions of the demo may have separate browser storage. Clear site data to remove all versions. No sandbox SMS or money is sent.
 
-## 1. Set up a trial in Supabase
+## Daily work
 
-1. Create a new project at [Supabase](https://supabase.com/dashboard). Keep its database password private. Start with a separate project for testing.
-2. Open **SQL Editor → New query**. Open [001_init.sql](supabase/migrations/001_init.sql) in GitHub, copy the entire file, paste into the editor and click **Run** once. This creates the tables and access rules.
-3. In a second query, run [seed.sql](supabase/seed.sql) the same way. This adds two sample cooperatives and G-001. Keep messaging credentials blank for this trial. Never contact sample numbers.
-4. Under **Authentication → Providers**, enable email and password and turn off public sign-ups. In **Authentication → Users**, choose **Add user → Create new user** twice. Use two different email addresses you control and strong, different passwords. Select auto-confirm for your own test accounts.
-5. In SQL Editor, replace both example email addresses below with your test emails. Run the whole block. The final result should show each email once with its role.
+1. **Registration** — Enter the paper form or choose a returning owner. Use a unique Kenyan mobile number and member ID. Each batch has one breed and stay. Enter total value for each ear tag. The optional advance starts at 50% and can be lowered. A new member gets one four-digit PIN. Send it using the Member PIN template.
+2. **Feedlot & care** — Open the daily schedule to preview changes. Click Apply rates to recalculate open stays. Choose an animal to enter daily feed, notes, verified weights and care checks. The vaccination labels are generic verification tasks. Follow your veterinarian’s actual schedule. Use Extra expense only for costs outside the daily allowance.
+3. **Sale & settlement** — Enter total sale proceeds. Compare the payout before confirming. Recovered fees are separate business revenue and do not reduce the owner's payout again. Complete M-Pesa externally and enter its reference. Confirmation locks the animal and its cost breakdown.
+4. **Reports** — Select a member for one statement covering all their animals. Use Print / PDF or Export CSV. The impact report uses the single category selected at intake. Keep exports private.
+5. **Bulk SMS** — Select the status, length of stay and template. Review each row. There is one message per selected tag, so an owner may receive multiple texts. Deselect duplicates for PIN notices. Biweekly and monthly messages are sent manually. Check provider history before retrying interrupted batches.
+
+## The numbers
+
+All ten default rates start as individual costs. They total KSh 300 per animal per day, or KSh 27,000 for 90 days and KSh 36,000 for 120 days. Entry is day one. Charging stops at the selected duration, sale or death. A shared daily rate is divided across eligible animals present that day. A shared extra uses the active animals at the time of entry. Rounding cents go in registration order.
+
+Projected exit weight adds 0.90 kg for each planned day. The starting expected sale price is KSh 238/kg. Estimates include the full stay plus recorded extras. Sale calculations use accrued costs. Positive profit pays 70% to the owner and the balance to ASALvest. At zero profit or loss both shares are zero. Cash due equals entry value less advance plus owner share. The comparison adds the advance back to show the complete amount received. Deaths require manual review. Business reports include accrued schedule costs including the reserve. They are management estimates.
+
+## Connect a real project
+
+1. Create a [Supabase project](https://supabase.com/dashboard). In SQL Editor run [001_init.sql](supabase/migrations/001_init.sql) once, then [002_feedlot.sql](supabase/migrations/002_feedlot.sql) once. Skip the old seed file. A new live herd starts blank.
+2. **Upgrading an existing installation** — Back up the database first. If 001 is already installed, run only 002. This retires cooperative access and preserves the legacy tables separately. Existing records do not appear in the new workspace automatically. Reconcile legacy records before switching live operations, including the new category, advance limit and stay duration. Do not use the sandbox to transfer real records.
+3. In Authentication, enable email/password, disable public sign-ups and create a confirmed admin user under Users. In SQL Editor replace the email below and run this for the new administrator.
 
 ```sql
 insert into public.profiles(id,role)
 select id,'asalvest_admin' from auth.users where lower(email)=lower('admin@example.com');
-
-insert into public.profiles(id,role,cooperative_id)
-select u.id,'cooperative_user',c.id from auth.users u cross join public.cooperatives c
-where lower(u.email)=lower('coop@example.com') and c.name='Garissa Coop A';
-
-select u.email,p.role,c.name from public.profiles p
-join auth.users u on u.id=p.id left join public.cooperatives c on c.id=p.cooperative_id;
 ```
 
-A login without a profile cannot enter a portal. To add another cooperative user, create their account and run only the second insert with their email and exact cooperative name. Reserve the admin role for trusted ASALvest staff.
+4. In Vercel open the project settings and add the following environment variables, then redeploy.
 
-## 2. Put the trial online
+| Variable | Where to find it |
+|---|---|
+| NEXT_PUBLIC_SUPABASE_URL | Supabase project URL |
+| NEXT_PUBLIC_SUPABASE_ANON_KEY | Publishable or legacy anon key |
+| SUPABASE_SERVICE_ROLE_KEY | Server-only service role key for member lookup. Never put it in a public variable, source code or chat. |
 
-1. In Supabase, open **Connect** and copy the project URL and publishable key (or legacy anon key). Never use a secret or service role key.
-2. In [Vercel](https://vercel.com/new), import **Jmohamed2020/GPT-asalvest-app**. Leave the Next.js defaults. Under **Environment Variables**, add these two values.
+5. Sign in at the home page. Confirm the sandbox controls are gone. Register a test owner in a separate trial project. Check /member with that owner's phone plus tag or PIN. No Supabase account is needed for members. The lookup allows eight attempts per phone per ten minutes. Phone and visible ear tags are weak proof of identity. PINs and message logs are accessible to administrators. Restrict administrator access and assess whether phone verification is needed before storing sensitive details.
+6. Leave Africa’s Talking settings blank for preview. For live delivery set AFRICASTALKING_USERNAME, AFRICASTALKING_API_KEY and AFRICASTALKING_SENDER_ID in Vercel and redeploy. Test with an opted-in number. Live texts may incur charges. Sent means accepted by the provider.
+7. Add asalvest.co.ke in Vercel Domains, follow its DNS instructions and update the Supabase Site URL. Turn on backups and check access before going live.
 
-| Name | Value |
-| --- | --- |
-| NEXT_PUBLIC_SUPABASE_URL | Project URL beginning with https |
-| NEXT_PUBLIC_SUPABASE_ANON_KEY | Publishable key or anon key |
+## Engineering
 
-3. Click **Deploy**. Open the resulting address. Set **Authentication → URL Configuration → Site URL** in Supabase to that address.
-4. Sign in with the admin email. The address should end in /admin. Check **Animal register → G-001** for Abdi Hassan and 328 kg. Open **Messages** and log a sandbox preview.
-5. Sign out and use the cooperative email. The address should end in /coop. Confirm you can print G-001’s statement and cannot open /admin. Test another account assigned to Garissa Coop B. Its animal list should be empty.
-6. For real use, repeat the database setup in a fresh project without the sample data. Create the admin first, then add cooperatives and cycles in **Cycle settings** before creating cooperative profiles. Replace both Vercel values and redeploy. Set up database backups and keep test and real accounts separate.
-7. When ready, add **asalvest.co.ke** in **Vercel → Project → Settings → Domains** and enter the exact records Vercel displays at your domain provider. Update the Supabase Site URL to https://asalvest.co.ke. Keep email records intact.
+Run `npm run typecheck`, `npm run lint`, `npm test` and `npm run build`. Tests use local PostgreSQL through PGlite. The pilot uses a single versioned JSON document protected by administrator policies. Concurrent writes to stale versions are rejected. Reload to see the latest data. Review storage and request sizes before scaling.
 
-## Daily operation
-
-- Register a new member and animal together, or select an existing member. Enter any partial or full advance actually paid. Photos up to 1 MB are stored with the protected animal record.
-- Select a tag to record weights, treatment or insurance. Weighing days count from entry. Average daily gain uses the last measured interval from entry. The herd average includes animals with an elapsed measurement. Record a death once. Use an Insurance entry for later claim updates.
-- Enter every expense once in **Cycle costs**, including veterinary charges. Costs on the health record are notes for case history and do not feed the ledger. Record service or input margins separately in the recovery form. The profit and loss report uses sale, expense and recovery dates.
-- Finish cost entries and registration before settling. The cost per animal is the total cycle ledger divided by all registered animals, including deaths. A sale locks the allocation at that moment. Future entries do not change it. Individual category amounts may differ from the total by a cent due to rounding.
-- Enter the **total sale amount** in KSh. For example, a KSh 53,000 sale less KSh 42,000 entry value and KSh 1,000 costs earns KSh 10,000. The member earns KSh 7,000 and ASALvest earns KSh 3,000. With a KSh 5,000 advance, the member receives KSh 44,000. At breakeven or a loss both shares are zero. The unpaid entry balance is still due.
-- Verify the preview before confirming. Send money through M-Pesa separately. Mark paid with the real reference only after payment. Paid records are locked.
-- The dashboard values active animals at their latest weight times expected live price. The mortality alert starts above 2%. The provision is a planning assumption. Insurance claims are tracked separately. Cash deployed includes open-cycle advances and costs. Reports can be saved using **Print → Save as PDF** or exported as CSV. Protect exports containing member details.
-
-## Messages
-
-Leave provider settings empty to preview and log without sending. For live use, configure only in Vercel's server environment and redeploy. Use your own opted-in numbers first. Live sends can cost money.
-
-- Africa’s Talking requires AFRICASTALKING_USERNAME, AFRICASTALKING_API_KEY and an approved AFRICASTALKING_SENDER_ID.
-- WhatsApp requires WHATSAPP_TOKEN and WHATSAPP_PHONE_NUMBER_ID. WHATSAPP_GRAPH_VERSION defaults to v24.0. Messages use free-form text within an open customer service window. Outside that window Meta requires a separately approved template and template integration.
-- Review each row. There is one message per animal, so a member can receive multiple messages. Payout messages require a paid sale dated today in Kenya. Sent means provider acceptance. Check delivery with the provider. If interrupted, check logs and provider history before retrying.
-
-## Local checks
-
-Use Node.js 24. Run npm ci, copy .env.example to .env.local, fill in the two Supabase values and run npm run dev. Open http://localhost:3000. Run npm run typecheck, npm run lint, npm test and npm run build. Tests use local PostgreSQL through PGlite with simulated Supabase identities.
-
-[Reference workbook](docs/ASALvest_Cycle_Tracker.xlsx) · [Engineering guide](AGENTS.md)
+[Original workbook](docs/ASALvest_Cycle_Tracker.xlsx) · [Engineering guide](AGENTS.md)

@@ -15,8 +15,8 @@ export default function Login() {
             Follow six animals from registration to payout. Try either role and
             switch at any time.
           </p>
-          <a href="/coop">Enter Cooperative Portal Demo (Garissa Coop A)</a>
-          <a href="/admin">Enter ASALvest Admin Portal Demo</a>
+          <a href="/member">Member Read-Only View</a>
+          <a href="/admin">ASALvest Admin Portal</a>
           <small>
             Sample data only. Changes stay in this browser. No messages or
             payments are sent.
@@ -28,7 +28,10 @@ export default function Login() {
     <main className="login">
       <section>
         <Brand />
-        <h1>Welcome back</h1>
+        <h1>Admin sign-in</h1>
+        <a href="/member" className="underline">
+          Member Read-Only View →
+        </a>
         <p>Sign in to your ASALvest account.</p>
         {db ? (
           <Form
@@ -45,15 +48,13 @@ export default function Login() {
                 .from("profiles")
                 .select("role")
                 .single();
-              if (!data) {
+              if (data?.role !== "asalvest_admin") {
                 await client.auth.signOut();
                 throw Error(
                   "Ask your administrator to assign your account a role.",
                 );
               }
-              location.assign(
-                data.role === "asalvest_admin" ? "/admin" : "/coop",
-              );
+              location.replace("/admin");
             }}
           >
             <Field label="Email address" type="email" name="email" />

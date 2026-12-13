@@ -27,7 +27,7 @@ test("growth", () => {
 test("role gates", () => {
   for (const role of ["asalvest_admin", "cooperative_user", "unknown"]) {
     assert.equal(allowed(role, "admin"), role === "asalvest_admin");
-    assert.equal(allowed(role, "coop"), role === "cooperative_user");
+    assert.equal(allowed(role, "coop"), false);
   }
 });
 test("Postgres isolation, settlement and payment locks", async () => {
@@ -80,6 +80,31 @@ insert into profiles values('${uid(3)}','asalvest_admin',null);set role authenti
     assert.equal((await rows("members")).length, 2);
     await login(2);
     assert.equal((await rows("payouts")).length, 0);
+    await db.exec("reset role; create role service_role;");
+    await db.exec(readFileSync("supabase/migrations/002_feedlot.sql", "utf8"));
+    await db.exec("set role authenticated");
+    await login(1);
+    assert.equal((await rows("animals")).length, 0);
+    assert.equal((await rows("feedlot")).length, 0);
+    await assert.rejects(db.exec("select member_attempt('123')"));
+    await login(3);
+    assert.equal((await rows("feedlot")).length, 1);
+    const { pilot } = await import("../src/lib/demo");
+    await db.query("update feedlot set revision=1, herd=$1", [
+      JSON.stringify(pilot()),
+    ]);
+    await assert.rejects(
+      db.exec(
+        `update feedlot set revision=2, herd='{"animals":[],"owners":[]}'`,
+      ),
+    );
+    await db.exec("reset role;set role service_role");
+    for (let i = 0; i < 9; i++)
+      assert.equal(
+        (await db.query<{ ok: boolean }>("select member_attempt('123') as ok"))
+          .rows[0].ok,
+        i < 8,
+      );
   } finally {
     await db.close();
   }

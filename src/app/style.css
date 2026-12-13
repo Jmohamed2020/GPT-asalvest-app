@@ -354,3 +354,66 @@ td:first-child {
   margin-left: auto;
   font-size: 13px;
 }
+details {
+  margin: 16px 0;
+}
+summary,
+button.badge {
+  cursor: pointer;
+  font-weight: 600;
+  color: #16604b;
+}
+summary {
+  padding: 10px 0;
+}
+input[type="checkbox"] {
+  width: 19px;
+  height: 19px;
+}
+.intake {
+  background: #f5f8f4;
+  border-radius: 14px;
+  padding: 16px;
+}
+.intake h3 {
+  margin-top: 0;
+}
+.intake p {
+  margin: 16px 0 0;
+}
+.demo-bar button {
+  margin-left: 0;
+}
+.demo-bar button:last-child {
+  color: #963c29;
+}
+section > h2 {
+  margin-top: 0;
+}
+@media (max-width: 850px) {
+  .demo-bar {
+    font-size: 13px;
+    gap: 12px;
+  }
+  .fields input {
+    width: 100%;
+  }
+  .fields input[type="checkbox"] {
+    width: 19px;
+  }
+}
+@media print {
+  h3 {
+    break-after: avoid;
+  }
+  section {
+    padding: 0;
+  }
+  table {
+    table-layout: fixed;
+  }
+  td,
+  th {
+    font-size: 8pt;
+  }
+}

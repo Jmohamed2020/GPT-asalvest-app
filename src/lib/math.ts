@@ -20,7 +20,5 @@ export function adg(latest: number, entry: number, days: number) {
   return ratio(latest - entry, days);
 }
 export function allowed(role: string, portal: string) {
-  return role === "asalvest_admin"
-    ? portal === "admin"
-    : role === "cooperative_user" && portal === "coop";
+  return role === "asalvest_admin" && portal === "admin";
 }

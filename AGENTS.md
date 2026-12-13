@@ -7,9 +7,10 @@
 - docs contains the reference workbook. Keep member data and credentials out of Git.
 - Run npm ci, npm run typecheck, npm run lint, npm test and npm run build. Test both portals before merging.
 
-Cooperatives can read their own member statements and register their own members and animals. Never expose the expense ledger, company reports, bulk messaging or another group's records. Only admins operate the feedlot and settle sales. Profiles are provisioned by the database owner.
+Only ASALvest admins may read or write the full feedlot. Member requests go through the rate-limited server endpoint and receive only that owner's read-only projection. Do not restore cooperative access. Sandbox controls may only write browser data. Keep the service role key on the server.
 
-PostgreSQL is authoritative. Sale price is a total. Subtract entry value and registered-head allocation. Only positive profit is split 70% member and 30% ASALvest. Round the member amount to cents and assign the remainder to ASALvest. Both shares are zero on losses and breakeven. Pay entry less advances plus member share. Never recalculate a locked settlement. Keep tests and previews aligned. Never send live messages in tests.
+Use src/lib/herd.ts and math.ts for both modes. Keep version checks, database validation and settlement locks. Limit batches to 20 with one stay and breed. Cap advances at 50%. Allocate shared costs once. Freeze accrued deductions at sale. Positive profit is split 70% member and 30% ASALvest. Both shares are zero otherwise. Pay entry less advance plus member share. Never send live messages in tests.
+
 <!-- BEGIN:nextjs-agent-rules -->
 
 ## This is NOT the Next.js you know
