@@ -1,0 +1,312 @@
+@import "tailwindcss";
+:root {
+  color: #18342d;
+  background: #f4f7f5;
+  font-family: Inter, system-ui, sans-serif;
+  font-size: 15px;
+}
+.login {
+  display: grid;
+  place-items: center;
+  min-height: 100svh;
+  background:
+    radial-gradient(ellipse at top left, #38755c, transparent 64%), #0c392f;
+}
+.login section {
+  width: min(420px, 100%);
+  padding: 36px;
+}
+.login .fields {
+  grid-template-columns: 1fr;
+}
+.login button {
+  width: 100%;
+}
+.login strong {
+  margin-bottom: 45px;
+  color: #15644b;
+}
+.shell {
+  display: grid;
+  grid-template-columns: 232px minmax(0, 1fr);
+}
+aside {
+  background: #103d33;
+  color: white;
+  min-height: 100vh;
+  padding: 32px 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+aside strong,
+aside p {
+  padding-left: 12px;
+}
+aside svg {
+  color: #abdbac;
+}
+aside p {
+  color: #b5cebf;
+  font-size: 13px;
+}
+nav {
+  flex: 1;
+}
+aside button {
+  cursor: pointer;
+  padding: 13px 14px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 4px;
+  width: 100%;
+  border-radius: 12px;
+  font-size: 14px;
+  white-space: nowrap;
+}
+aside button:hover,
+aside [aria-current="true"] {
+  background: #296050;
+  color: white;
+}
+main {
+  padding: clamp(16px, 4vw, 54px);
+  min-width: 0;
+}
+header,
+.filters {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 22px;
+}
+.filters {
+  justify-content: start;
+  align-items: end;
+}
+.filters > * {
+  max-width: 100%;
+}
+h1,
+h2,
+h3 {
+  font-weight: 650;
+  letter-spacing: -0.035em;
+}
+h1 {
+  font-size: clamp(26px, 4vw, 36px);
+}
+h2 {
+  font-size: 20px;
+  margin: 26px 0 14px;
+}
+section > h2:first-child {
+  margin-top: 0;
+}
+h3 {
+  margin: 24px 0 8px;
+  font-size: 17px;
+}
+small {
+  font-size: 13px;
+  color: #587068;
+}
+p {
+  margin: 6px 0 20px;
+  color: #536c62;
+}
+section,
+article,
+.drawer {
+  background: white;
+  border: 1px solid #dfe8e3;
+  padding: 22px;
+  border-radius: 18px;
+  margin: 18px 0;
+  box-shadow: 0 3px 8px #143e2b04;
+}
+.cards,
+.fields {
+  display: grid;
+  gap: 14px;
+  grid-template-columns: repeat(auto-fit, minmax(min(175px, 100%), 1fr));
+}
+article {
+  margin: 0;
+  padding: 18px;
+}
+article strong {
+  display: block;
+  font-size: clamp(19px, 1.6vw, 26px);
+  margin-top: 10px;
+  letter-spacing: -0.04em;
+  overflow-wrap: anywhere;
+}
+article:first-child {
+  background: #dff1d5;
+  border-color: #d4e9c7;
+}
+.fields {
+  grid-template-columns: repeat(auto-fit, minmax(min(230px, 100%), 1fr));
+}
+label {
+  display: grid;
+  gap: 6px;
+  font-size: 13px;
+  font-weight: 550;
+  min-width: 0;
+}
+input,
+select,
+textarea {
+  background: white;
+  min-width: 0;
+  max-width: 100%;
+  padding: 10px 12px;
+  font-size: 14px;
+  font-weight: 400;
+  border-radius: 10px;
+  border: 1px solid #cfdbd5;
+  accent-color: #12644e;
+}
+input:focus,
+select:focus,
+textarea:focus {
+  outline: 2px solid #56a88e;
+}
+input:read-only:not([type="checkbox"]) {
+  background: #f4f7f5;
+}
+table {
+  width: 100%;
+  text-align: left;
+  font-size: 14px;
+  margin: 12px 0;
+}
+th,
+td {
+  padding: 13px 10px;
+  border-bottom: 1px solid #edf1ef;
+  white-space: nowrap;
+}
+th {
+  font-size: 12px;
+  color: #506c61;
+  background: #f4f7f5;
+}
+td:first-child {
+  font-weight: 600;
+}
+.badge {
+  padding: 5px 10px;
+  border-radius: 20px;
+  color: #136641;
+  background: #dcf4db;
+  font-size: 13px;
+}
+.Sold {
+  color: #315798;
+  background: #eaf1ff;
+}
+.Died {
+  color: #ab2626;
+  background: #ffe7e7;
+}
+.shade {
+  position: fixed;
+  inset: 0;
+  background: #102e2566;
+  z-index: 3;
+}
+.drawer {
+  margin: 0 0 0 auto;
+  height: 100%;
+  overflow: auto;
+  width: min(650px, 100%);
+  border-radius: 0;
+  padding-bottom: 70px;
+}
+.drawer .cards {
+  margin-top: 24px;
+}
+@media (max-width: 850px) {
+  .shell {
+    display: block;
+  }
+  aside {
+    min-height: 0;
+    padding: 14px;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 8px;
+  }
+  aside p {
+    display: none;
+  }
+  aside > button {
+    grid-area: 1/2;
+  }
+  nav {
+    display: flex;
+    overflow: auto;
+    grid-column: 1/-1;
+  }
+  aside button {
+    width: auto;
+    padding: 10px;
+  }
+  section {
+    padding: 14px;
+  }
+  .cards {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+  }
+  article {
+    padding: 12px;
+  }
+}
+@media print {
+  aside,
+  header,
+  .no-print,
+  button {
+    display: none !important;
+  }
+  .shell {
+    display: block;
+  }
+  main,
+  section {
+    padding: 0;
+    margin: 0;
+    border: none;
+    box-shadow: none;
+  }
+  * {
+    print-color-adjust: exact;
+  }
+  body,
+  :root {
+    background: white;
+  }
+  .overflow-auto {
+    overflow: visible;
+  }
+  th,
+  td {
+    font-size: 9pt;
+    padding: 5px;
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+  tr {
+    break-inside: avoid;
+  }
+  h3 {
+    break-after: avoid;
+  }
+}
