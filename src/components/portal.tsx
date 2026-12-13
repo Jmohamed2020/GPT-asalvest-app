@@ -13,6 +13,8 @@ import {
   RefreshCw,
 } from "lucide-react";
 import { Data, load, db, money, sum, number, Head } from "../lib/data";
+import { demo } from "../lib/data";
+import { demoKey } from "../lib/demo";
 import { allowed, ratio } from "../lib/math";
 import { Brand, Cards, Table, check } from "./common";
 import { Button } from "./ui/button";
@@ -170,6 +172,10 @@ export default function Portal({ portal }: { portal: string }) {
     [group, G] = useState(""),
     [selected, S] = useState("");
   async function refresh() {
+    if (demo) {
+      set(await load(db, admin));
+      return;
+    }
     if (!db) {
       location.replace("/");
       return;
@@ -266,7 +272,7 @@ export default function Portal({ portal }: { portal: string }) {
         </nav>
         <button
           onClick={async () => {
-            check(await db!.auth.signOut());
+            if (!demo) check(await db!.auth.signOut());
             location.replace("/");
           }}
         >
@@ -275,6 +281,28 @@ export default function Portal({ portal }: { portal: string }) {
         </button>
       </aside>
       <main>
+        {demo && (
+          <div className="demo-bar no-print">
+            <strong>Demo · sample data</strong>
+            <a href={admin ? "/coop" : "/admin"}>
+              Switch to {admin ? "Garissa Coop A" : "ASALvest Admin"} →
+            </a>
+            <button
+              onClick={() => {
+                if (
+                  confirm(
+                    "Discard all demo edits and restore the six pilot animals?",
+                  )
+                ) {
+                  localStorage.removeItem(demoKey);
+                  location.reload();
+                }
+              }}
+            >
+              Reset demo
+            </button>
+          </div>
+        )}
         <header>
           <div>
             <small>ASALvest / {admin ? "Operations" : "Cooperative"}</small>

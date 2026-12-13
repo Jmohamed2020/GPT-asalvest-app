@@ -1,11 +1,13 @@
 import { createClient } from "@supabase/supabase-js";
-import { url, key, load } from "../../../lib/data";
+import { demo, url, key, load } from "../../../lib/data";
 import { deliver, live } from "../../../lib/messaging";
 import { merge } from "../../../lib/templates";
 export async function GET() {
+  if (demo) return Response.json({ SMS: false, WhatsApp: false });
   return Response.json({ SMS: live("SMS"), WhatsApp: live("WhatsApp") });
 }
 export async function POST(request: Request) {
+  if (demo) return new Response(null, { status: 403 });
   const Authorization = request.headers.get("Authorization");
   if (!Authorization) return new Response(null, { status: 401 });
   const client = createClient(url, key, {

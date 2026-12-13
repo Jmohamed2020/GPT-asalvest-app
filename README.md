@@ -2,6 +2,12 @@
 
 Manage livestock intake, growth and member settlements at asalvest.co.ke. Everyone starts at the same sign-in page. The account determines which portal opens.
 
+## Try the interactive demo first
+
+Leave either public Supabase setting blank and run npm ci followed by npm run dev, or deploy to Vercel without those settings. Open the home page and choose either demo button. The banner switches roles or restores all six pilot animals with **Reset demo**. Try adding a Day 84 weight for G-001, reviewing the G-002 settlement and logging a WhatsApp preview.
+
+Use fictional details only. Demo records live in local storage for this browser and site. Both demo roles share the same sample data. No sign-in, external messages, payments or database writes occur. Photos use browser storage space. Clearing site data erases your changes. To switch to real accounts, configure both public Supabase values and rebuild. Demo entries never migrate to Supabase.
+
 ## 1. Set up a trial in Supabase
 
 1. Create a new project at [Supabase](https://supabase.com/dashboard). Keep its database password private. Start with a separate project for testing.

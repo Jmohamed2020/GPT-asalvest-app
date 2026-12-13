@@ -2,7 +2,18 @@ import { createClient, SupabaseClient } from "@supabase/supabase-js";
 import { adg, ratio, round } from "./math";
 export const url = process.env.NEXT_PUBLIC_SUPABASE_URL!,
   key = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY!;
-export const db = url && key ? createClient(url, key) : null;
+import { demoRequired, demoFetch } from "./demo";
+export const demo = demoRequired(url, key);
+export const db = demo
+  ? createClient("https://demo.invalid", "offline", {
+      global: { fetch: demoFetch },
+      auth: {
+        persistSession: false,
+        autoRefreshToken: false,
+        detectSessionInUrl: false,
+      },
+    })
+  : createClient(url.trim(), key.trim());
 export const today = () =>
   new Date().toLocaleDateString("sv-SE", { timeZone: "Africa/Nairobi" });
 export const days = (start: string, end: string) =>

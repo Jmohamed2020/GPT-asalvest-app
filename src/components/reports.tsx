@@ -1,3 +1,4 @@
+import { demo } from "../lib/data";
 import { useState, useEffect } from "react";
 import { View, avg, mortality } from "./portal";
 import { Button } from "./ui/button";
@@ -398,12 +399,13 @@ export function Hub(v: View) {
     [busy, set] = useState(false),
     [notice, N] = useState("");
   useEffect(() => {
+    if (demo) return;
     fetch("/api/messages")
       .then((r) => r.json())
       .then(M)
       .catch(() => N("Unable to check provider settings."));
   }, []);
-  const live = mode[channel];
+  const live = demo ? false : mode[channel];
   const items = v.animals
     .filter((h) => status === "All statuses" || h.status === status)
     .map((a) => ({
@@ -427,6 +429,26 @@ export function Hub(v: View) {
     set(true);
     N("");
     try {
+      if (demo) {
+        const { error } = await db
+          .from("message_logs")
+          .insert(
+            selected.map((i) => ({
+              sent_at: new Date().toISOString(),
+              cycle_id: v.animals.find((h) => h.id === i.id)!.cycle_id,
+              channel,
+              tag_id: i.tag,
+              recipient_name: i.name,
+              recipient_phone: i.phone,
+              message_body: i.message,
+              status: "Sandbox Preview",
+            })),
+          );
+        if (error) throw error;
+        await v.refresh();
+        N("Saved " + selected.length + " previews. No messages sent.");
+        return;
+      }
       const token = (await db!.auth.getSession()).data.session?.access_token;
       let failed = 0;
       for (let i = 0; i < selected.length; i += 5) {

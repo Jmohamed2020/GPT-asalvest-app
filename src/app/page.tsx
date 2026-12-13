@@ -1,7 +1,29 @@
 "use client";
 import { Brand, Form, Field, check } from "../components/common";
-import { db } from "../lib/data";
+import { db, demo } from "../lib/data";
 export default function Login() {
+  if (demo)
+    return (
+      <main className="login">
+        <section className="demo-home">
+          <Brand />
+          <div className="mt-10 mb-3 text-xs font-bold tracking-widest text-emerald-800">
+            INTERACTIVE DEMO · GARISSA COUNTY
+          </div>
+          <h1>Explore the pilot</h1>
+          <p>
+            Follow six animals from registration to payout. Try either role and
+            switch at any time.
+          </p>
+          <a href="/coop">Enter Cooperative Portal Demo (Garissa Coop A)</a>
+          <a href="/admin">Enter ASALvest Admin Portal Demo</a>
+          <small>
+            Sample data only. Changes stay in this browser. No messages or
+            payments are sent.
+          </small>
+        </section>
+      </main>
+    );
   return (
     <main className="login">
       <section>
