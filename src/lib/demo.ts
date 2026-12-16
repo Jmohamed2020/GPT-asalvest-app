@@ -21,19 +21,20 @@ import {
 export const demoKey = "asalvest.sandbox.v2";
 export function pilot() {
   let h = blank();
-  for (let i = 0; i < 3; i++) {
+  for (let i = 0; i < 4; i++) {
     const owner = {
       id: "GAR-00" + (i + 1),
-      name: ["Abdi Hassan", "Amina Ali", "Hassan Noor"][i],
+      name: ["Abdi Hassan", "Amina Ali", "Hassan Noor", "Fatuma Abdi"][i],
       phone: "070000000" + i,
       pin: String(4126 + i),
-      town: ["Garissa", "Dadaab", "Balambala"][i],
+      town: ["Garissa", "Dadaab", "Balambala", "Sankuri"][i],
       county: "Garissa",
-      category: ["Youth", "Women", "Livestock Keeper"][i],
-      coop: "Garissa Coop " + (i === 2 ? "B" : "A"),
+      category: ["Youth", "Women", "Livestock Keeper", "Livestock Trader"][i],
+      coop: "Garissa Coop " + (i >= 2 ? "B" : "A"),
     };
-    const batch: Animal[] = [0, 1].map((j) => {
-      const n = i * 2 + j,
+    // Split the final two 120-day stays between a keeper and a trader.
+    const batch: Animal[] = (i < 2 ? [0, 1] : [i - 2]).map((j) => {
+      const n = Math.min(i, 2) * 2 + j,
         weight = [300, 320, 285, 310, 330, 350][n],
         age = [44, 44, 89, 89, 113, 113][n],
         start = shift(today(), -age);
@@ -43,8 +44,8 @@ export function pilot() {
         weight,
         entry: weight * 140,
         advance: j ? weight * 35 : 0,
-        breed: breeds[i],
-        stay: i === 2 ? 120 : 90,
+        breed: breeds[Math.min(i, 2)],
+        stay: i >= 2 ? 120 : 90,
         start,
         insured: n !== 4,
         feed: Object.fromEntries(

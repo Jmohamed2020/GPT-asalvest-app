@@ -3,6 +3,7 @@ import assert from "node:assert/strict";
 import { pilot, demoRequired } from "../src/lib/demo";
 import {
   blank,
+  categories,
   estimate,
   exitWeight,
   items,
@@ -16,7 +17,7 @@ test("zero config, fresh and blank", () => {
   assert.ok(demoRequired());
   assert.ok(demoRequired("https://your-project.supabase.co", "placeholder"));
   assert.equal(blank().animals.length, 0);
-  assert.equal(pilot().owners.length, 3);
+  assert.equal(pilot().owners.length, 4);
 });
 test("rates and allocation", () => {
   const h = pilot();
@@ -74,4 +75,17 @@ test("one-off shared costs reconcile to the cent", async () => {
     [0, 1, 2].map((i) => portion(100, 3, i)),
     [33.34, 33.33, 33.33],
   );
+});
+test("Garissa samples cover every category and include settled payouts", () => {
+  const h = pilot();
+  assert.deepEqual(new Set(h.owners.map(o => o.category)), new Set(categories));
+  for (const o of h.owners) {
+    assert.ok(memberData(h, o.phone, o.pin)?.animals.length);
+  }
+  assert.ok(h.logs.every(l => l.status === "Sandbox Preview"));
+  const sold = h.animals.find(a => a.sale)!;
+  const result = estimate(h, sold);
+  assert.ok(result.member > 0);
+  assert.equal(result.member, result.gross * 7 / 10);
+  assert.equal(result.company, result.gross * 3 / 10);
 });

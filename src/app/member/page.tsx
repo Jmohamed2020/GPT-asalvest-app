@@ -9,6 +9,12 @@ import { Banner } from "../../components/banner";
 export default function Member() {
   const [view, set] = useState<MemberData | null>(null);
   useEffect(() => {
+    async function openDemo() {
+      const herd = localHerd();
+      const first = herd.owners[0];
+      if (first) set(memberData(herd, first.phone, first.pin));
+    }
+    if (demo) void openDemo();
     const clear = () => set(null);
     window.addEventListener("storage", clear);
     return () => window.removeEventListener("storage", clear);

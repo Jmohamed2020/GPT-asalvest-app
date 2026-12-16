@@ -2,11 +2,11 @@
 
 ## Try it without an account
 
-Import this repository in Vercel and click Deploy with the Supabase settings empty. Alternatively use Node.js 24, run `npm ci` and `npm run dev`, then open http://localhost:3000. Missing or placeholder Supabase settings start the sandbox.
+Import this repository in Vercel and click Deploy with the Supabase settings empty. Alternatively use Node.js 24, run `npm ci` and `npm run dev`, then open http://localhost:3000. Missing or blank Supabase URL, public key or server role key at build time starts the sandbox. Redeploy after changing settings. Existing browser edits are preserved. Choose Load Dummy Data to replace older samples.
 
-Choose **ASALvest Admin Portal** to try five modules. Switch to **Member Read-Only View** at the top. Use **0700000000** with tag **G-001** or PIN **4126** to see Abdi Hassan’s two animals. These are fictional records. Use sample details only.
+Choose **ASALvest Admin Portal** to try five modules. Switch to **Member Read-Only View** at the top to open the first local member automatically. Sign out to test manual lookup. Use **0700000000** with tag **G-001** or PIN **4126** to see Abdi Hassan’s two animals. These are fictional records. Use sample details only.
 
-- **Load Dummy Data** replaces edits with three members and six animals.
+- **Load Dummy Data** replaces edits with four members and six animals.
 - **Clear All Data (Start Blank)** removes the current sandbox records and restores the default rates. The blank herd stays blank on reload. Both buttons ask first.
 - This browser stores the sandbox at this site only. The buttons never clear Supabase. Old versions of the demo may have separate browser storage. Clear site data to remove all versions. No sandbox SMS or money is sent.
 
